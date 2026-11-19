@@ -1255,12 +1255,11 @@ class LyricsRepository(
         val configMatches =
             entity.translationConfigKey == configKey ||
                 (
-                    !entity.translationNotNeeded && entity.translationConfigKey?.let { storedKey ->
+                    !entity.translationNotNeeded && entity.translationConfigKey.isNotBlank() &&
                         completedTranslationConfigKeys(configKey).any { key ->
-                            storedKey.split('|').filterIndexed { index, _ -> index != 4 } ==
+                            entity.translationConfigKey.split('|').filterIndexed { index, _ -> index != 4 } ==
                                 key.split('|').filterIndexed { index, _ -> index != 4 }
                         }
-                    } == true
                 )
         val valid =
             entity.translationLanguage == targetLanguage &&
